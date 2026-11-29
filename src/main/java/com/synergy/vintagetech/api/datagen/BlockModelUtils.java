@@ -21,6 +21,7 @@ import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Direction.Axis;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -670,6 +671,26 @@ public class BlockModelUtils {
                                                                                                                                 x.material(MODULE_ID,
                                                                                                                                                 "block/salt")),
                                                                                                 b.modelOutput)))));
+
+        }
+
+        public static void createThinColumnBlock(BlockModelGenerators b, Block block, Identifier side, Identifier end) {
+
+                var base = BlockModelGenerators.plainVariant(TemplateCollection.THIN_COLUMN.create(
+                                x.rl(MODULE_ID, "block/" + x.name(block)),
+                                new TextureMapping().put(TextureSlot.END, x.material(end)).put(TextureSlot.SIDE,
+                                                x.material(side)),
+                                b.modelOutput));
+
+                b.blockStateOutput.accept(
+                                MultiVariantGenerator.dispatch(block)
+                                                .with(PropertyDispatch.initial(BlockStateProperties.AXIS)
+                                                                .select(Axis.Y, base)
+                                                                .select(Axis.Z, base
+                                                                                .with(BlockModelGenerators.X_ROT_90))
+                                                                .select(Axis.X, base.with(
+                                                                                BlockModelGenerators.X_ROT_270).with(
+                                                                                BlockModelGenerators.Y_ROT_90))));
 
         }
 
