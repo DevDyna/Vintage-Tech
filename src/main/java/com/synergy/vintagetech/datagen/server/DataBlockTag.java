@@ -9,6 +9,7 @@ import com.synergy.vintagetech.api.factories.trees.TreeFactory;
 import com.synergy.vintagetech.api.factories.trees.TreeSet;
 import com.synergy.vintagetech.init.types.zBlocks;
 import com.synergy.vintagetech.init.types.zTags;
+import com.synergy.vintagetech.init.types.zTrees;
 
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
@@ -203,6 +204,8 @@ public class DataBlockTag extends BlockTagsProvider {
                                 .addTag(BlockTags.SUBSTRATE_OVERWORLD)
                                 .addTag(Tags.Blocks.STONES)
                                 .addTag(Tags.Blocks.ORES);
+
+                tag(zTrees.CORK_OAK.getBlockTag()).add(zBlocks.WAXED_CORK_OAK_STRIPPED_LOG.get());
 
         }
 

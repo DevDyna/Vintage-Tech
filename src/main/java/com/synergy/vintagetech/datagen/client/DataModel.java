@@ -15,6 +15,7 @@ import com.synergy.vintagetech.init.builder.plants.BlueBerry;
 import com.synergy.vintagetech.init.builder.plants.Hemp;
 import com.synergy.vintagetech.init.types.zBlocks;
 import com.synergy.vintagetech.init.types.zItems;
+import com.synergy.vintagetech.init.types.zTrees;
 
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -90,6 +91,14 @@ public class DataModel extends ModelProvider {
                 BlockModelUtils.simplePlain(blockModels, zBlocks.CREATIVE_ENGINE);
                 // BlockModelUtils.simplePlain(blockModels, zBlocks.HYDRAULIC_PRESS);
                 // BlockModelUtils.simplePlain(blockModels, zBlocks.TURNTABLE);
+
+                BlockModelUtils.createThinColumnBlock(blockModels, zTrees.CORK_OAK.getStrippedLog().get(),
+                                x.rl(MODULE_ID, "block/stripped_cork_oak_log"),
+                                x.rl(MODULE_ID, "block/stripped_cork_oak_log_top"));
+
+                BlockModelUtils.createThinColumnBlock(blockModels, zBlocks.WAXED_CORK_OAK_STRIPPED_LOG.get(),
+                                x.rl(MODULE_ID, "block/stripped_cork_oak_log"),
+                                x.rl(MODULE_ID, "block/stripped_cork_oak_log_top"));
 
                 blockModels.blockStateOutput.accept(
                                 MultiPartGenerator.multiPart(zBlocks.CRUSHING_TUB.get())

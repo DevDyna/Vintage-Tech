@@ -8,6 +8,7 @@ import com.synergy.vintagetech.api.factories.trees.TreeSet;
 import com.synergy.vintagetech.init.types.zBlocks;
 import com.synergy.vintagetech.init.types.zItems;
 import com.synergy.vintagetech.init.types.zTags;
+import com.synergy.vintagetech.init.types.zTrees;
 
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
@@ -18,6 +19,7 @@ import net.neoforged.neoforge.registries.datamaps.builtin.Compostable;
 import net.neoforged.neoforge.registries.datamaps.builtin.FurnaceFuel;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import net.neoforged.neoforge.registries.datamaps.builtin.Strippable;
+import net.neoforged.neoforge.registries.datamaps.builtin.Waxable;
 
 public class DataMaps extends DataMapProvider {
 
@@ -31,6 +33,7 @@ public class DataMaps extends DataMapProvider {
                 var strippable = builder(NeoForgeDataMaps.STRIPPABLES);
                 var compostable = builder(NeoForgeDataMaps.COMPOSTABLES);
                 var furnace_fuels = builder(NeoForgeDataMaps.FURNACE_FUELS);
+                var waxable = builder(NeoForgeDataMaps.WAXABLES);
 
                 furnace_fuels.add(zTags.Items.BEAMS_THAT_BURN,
                                 new FurnaceFuel(AbstractFurnaceBlockEntity.BURN_TIME_STANDARD * 3 / 4),
@@ -115,6 +118,10 @@ public class DataMaps extends DataMapProvider {
                                 .add(zItems.MESH.getId(),
                                                 new FurnaceFuel(AbstractFurnaceBlockEntity.BURN_TIME_STANDARD / 2),
                                                 false, AlwaysCondition.INSTANCE);
+
+                waxable.add(zTrees.CORK_OAK.getStrippedLog().getKey(),
+                                new Waxable(zBlocks.WAXED_CORK_OAK_STRIPPED_LOG.get()), false,
+                                AlwaysCondition.INSTANCE);
 
         }
 
