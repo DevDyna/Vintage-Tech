@@ -118,7 +118,7 @@ public class DataMaps extends DataMapProvider {
                                                 new FurnaceFuel(AbstractFurnaceBlockEntity.BURN_TIME_STANDARD / 2),
                                                 false, AlwaysCondition.INSTANCE);
 
-                                                //TODO rework to make it like strippable
+                // TODO rework to make it like strippable
                 waxable.add(zTrees.CORK_OAK.getStrippedLog().getKey(),
                                 new Waxable(zBlocks.WAXED_CORK_OAK_STRIPPED_LOG.get()), false,
                                 AlwaysCondition.INSTANCE);
