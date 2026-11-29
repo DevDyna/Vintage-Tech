@@ -52,6 +52,11 @@ public class TemplateCollection {
                                 TextureSlot.SIDE);
         }
 
+        public static final ModelTemplate THIN_COLUMN = new ModelTemplate(
+                        Optional.of(x.rl(MODULE_ID, "block/template/thin_column")),
+                        Optional.empty(),
+                        TextureSlot.END, TextureSlot.SIDE);
+
         public static final ModelTemplate MODIFIER_TEMPLATE = new ModelTemplate(
                         Optional.of(x.rl(MODULE_ID, "block/template/modifier")),
                         Optional.empty(),
