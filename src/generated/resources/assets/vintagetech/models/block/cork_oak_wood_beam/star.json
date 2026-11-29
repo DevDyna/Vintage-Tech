@@ -1,0 +1,7 @@
+{
+  "parent": "vintagetech:block/template/beam/star",
+  "textures": {
+    "side": "vintagetech:block/cork_oak_log",
+    "top": "vintagetech:block/cork_oak_log"
+  }
+}

@@ -56,6 +56,14 @@
       ],
       "stripped_block": "vintagetech:stripped_cherry_wood_beam"
     },
+    "vintagetech:cork_oak_beam": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:always"
+        }
+      ],
+      "stripped_block": "vintagetech:stripped_cork_oak_beam"
+    },
     "vintagetech:cork_oak_log": {
       "neoforge:conditions": [
         {
@@ -71,6 +79,14 @@
         }
       ],
       "stripped_block": "vintagetech:stripped_cork_oak_wood"
+    },
+    "vintagetech:cork_oak_wood_beam": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:always"
+        }
+      ],
+      "stripped_block": "vintagetech:stripped_cork_oak_wood_beam"
     },
     "vintagetech:crimson_beam": {
       "neoforge:conditions": [
