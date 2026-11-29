@@ -145,4 +145,14 @@ public class zBeams {
                         x.rl(MODULE_ID, "block/stripped_olive_log"),
                         MapColor.COLOR_ORANGE,
                         MapColor.COLOR_GRAY);
+
+        public static final BeamSet CORK_OAK = BeamFactory.register(
+                        "cork_oak",
+                        WoodOptionType.TREE,
+                        () -> zTrees.CORK_OAK.getLog().get(),
+                        () -> zTrees.CORK_OAK.getStrippedLog().get(),
+                        x.rl(MODULE_ID, "block/cork_oak_log"),
+                        x.rl(MODULE_ID, "block/stripped_cork_oak_log"),
+                        MapColor.COLOR_ORANGE,
+                        MapColor.COLOR_BROWN);
 }

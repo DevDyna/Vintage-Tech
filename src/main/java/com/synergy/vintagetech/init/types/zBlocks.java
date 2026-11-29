@@ -6,6 +6,7 @@ import com.synergy.vintagetech.init.Material;
 import com.synergy.vintagetech.init.builder.basket.BasketBlock;
 import com.synergy.vintagetech.init.builder.centrifuge.CentrifugeBlock;
 import com.synergy.vintagetech.init.builder.cheese.*;
+import com.synergy.vintagetech.init.builder.coark_oak.WaxedCorkOakStrippedLog;
 import com.synergy.vintagetech.init.builder.creative_engine.CreativeEngineBlock;
 import com.synergy.vintagetech.init.builder.crucible.CrucibleBlock;
 import com.synergy.vintagetech.init.builder.crushing_tub.CrushingTubBlock;
@@ -31,6 +32,8 @@ import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.core.Direction;
 
 public class zBlocks {
 
@@ -257,6 +260,16 @@ public class zBlocks {
                                         .sound(SoundType.GRAVEL)
                                         .isViewBlocking((a, b, c) -> true)
                                         .isSuffocating((a, b, c) -> true)));
+
+        public static final DeferredHolder<Block, Block> WAXED_CORK_OAK_STRIPPED_LOG = Material.registerItemBlock(
+                        "waxed_stripped_cork_oak_log",
+                        p -> new WaxedCorkOakStrippedLog(p
+                                        .mapColor(s -> s.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y
+                                                        ? MapColor.COLOR_BROWN
+                                                        : MapColor.COLOR_ORANGE)
+                                        .strength(2.0F, 3.0F)
+                                        .sound(SoundType.WOOD)
+                                        .ignitedByLava()));
 
         // renderer
         public static final DeferredHolder<Block, Block> RENDER_HALF_AXLE = Material.renderBlock("render_half_axle");

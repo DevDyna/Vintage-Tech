@@ -97,6 +97,9 @@ public class TreeSet {
 
         private TreeProperties properties;
 
+        private boolean ignore_log = false;
+        private boolean ignore_stripped_log = false;
+
         public record TreeProperties(String id, MapColor plankColor, MapColor logSideColor, float hardness,
                         float resistance,
                         SoundType soundType, WoodType woodType, boolean burnable, TreeParticleLeaves particles,
@@ -224,21 +227,25 @@ public class TreeSet {
 
         public TreeSet setLog(Function<TreeProperties, DeferredHolder<Block, Block>> f) {
                 this.log = f.apply(this.properties);
+                this.ignore_log = true;
                 return this;
         }
 
         public TreeSet setLog(DeferredHolder<Block, Block> v) {
                 this.log = v;
+                this.ignore_log = true;
                 return this;
         }
 
         public TreeSet setStrippedLog(Function<TreeProperties, DeferredHolder<Block, Block>> f) {
                 this.strippedLog = f.apply(this.properties);
+                this.ignore_stripped_log = true;
                 return this;
         }
 
         public TreeSet setStrippedLog(DeferredHolder<Block, Block> v) {
                 this.strippedLog = v;
+                this.ignore_stripped_log = true;
                 return this;
         }
 
@@ -712,13 +719,17 @@ public class TreeSet {
 
         public void createModels(BlockModelGenerators models) {
 
-                models.woodProvider(log.get())
-                                .logWithHorizontal(log.get())
-                                .wood(wood.get());
+                var lm = models.woodProvider(log.get());
 
-                models.woodProvider(strippedLog.get())
-                                .logWithHorizontal(strippedLog.get())
-                                .wood(strippedWood.get());
+                if (!ignore_log)
+                        lm.logWithHorizontal(log.get());
+
+                lm.wood(wood.get());
+
+                var sm = models.woodProvider(strippedLog.get());
+                if (!ignore_stripped_log)
+                        sm.logWithHorizontal(strippedLog.get());
+                sm.wood(strippedWood.get());
 
                 models.createTintedLeaves(leaves.get(), TexturedModel.LEAVES, FoliageColor.FOLIAGE_DEFAULT);
 
