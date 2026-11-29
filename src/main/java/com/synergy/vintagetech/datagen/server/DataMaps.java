@@ -4,7 +4,6 @@ import java.util.concurrent.CompletableFuture;
 
 import com.synergy.vintagetech.api.factories.beams.BeamFactory;
 import com.synergy.vintagetech.api.factories.trees.TreeFactory;
-import com.synergy.vintagetech.api.factories.trees.TreeSet;
 import com.synergy.vintagetech.init.types.zBlocks;
 import com.synergy.vintagetech.init.types.zItems;
 import com.synergy.vintagetech.init.types.zTags;
@@ -54,7 +53,7 @@ public class DataMaps extends DataMapProvider {
 
                 }
 
-                for (TreeSet tree : TreeFactory.getAll()) {
+                for (var tree : TreeFactory.getAll()) {
                         strippable.add(tree.getLog().getId(),
                                         new Strippable(tree.getStrippedLog().get()),
                                         false, AlwaysCondition.INSTANCE)
