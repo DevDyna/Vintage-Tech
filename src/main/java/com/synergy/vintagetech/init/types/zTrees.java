@@ -3,7 +3,7 @@ package com.synergy.vintagetech.init.types;
 import com.synergy.vintagetech.api.factories.trees.TreeFactory;
 import com.synergy.vintagetech.api.factories.trees.TreeSet;
 import com.synergy.vintagetech.init.Material;
-import com.synergy.vintagetech.init.builder.coark_oak.CorkOakStrippedLog;
+import com.synergy.vintagetech.init.builder.cork_oak.CorkOakStrippedLog;
 import com.synergy.vintagetech.api.factories.trees.TreeBuilders.*;
 import com.synergy.vintagetech.api.factories.trees.TreeOptions.*;
 

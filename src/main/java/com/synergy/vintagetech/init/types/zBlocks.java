@@ -6,7 +6,7 @@ import com.synergy.vintagetech.init.Material;
 import com.synergy.vintagetech.init.builder.basket.BasketBlock;
 import com.synergy.vintagetech.init.builder.centrifuge.CentrifugeBlock;
 import com.synergy.vintagetech.init.builder.cheese.*;
-import com.synergy.vintagetech.init.builder.coark_oak.WaxedCorkOakStrippedLog;
+import com.synergy.vintagetech.init.builder.cork_oak.WaxedCorkOakStrippedLog;
 import com.synergy.vintagetech.init.builder.creative_engine.CreativeEngineBlock;
 import com.synergy.vintagetech.init.builder.crucible.CrucibleBlock;
 import com.synergy.vintagetech.init.builder.crushing_tub.CrushingTubBlock;

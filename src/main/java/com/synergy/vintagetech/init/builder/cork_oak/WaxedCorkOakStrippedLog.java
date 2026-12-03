@@ -1,4 +1,4 @@
-package com.synergy.vintagetech.init.builder.coark_oak;
+package com.synergy.vintagetech.init.builder.cork_oak;
 
 import com.synergy.vintagetech.api.factories.trees.builder.ThinPillarBlock;
 
