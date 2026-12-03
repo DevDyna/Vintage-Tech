@@ -662,7 +662,7 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                                 .input(ItemTags.LOGS)
                                 .output(LibItems.SAWDUST.get(), 4)
                                 .unlockedBy(getHasName(ItemTags.LOGS), has(ItemTags.LOGS))
-                                .save(output);
+                                .save(output,"_from_logs");
 
                 MillstoneBuilder.of(registries)
                                 .input(Tags.Items.GEMS_QUARTZ)
@@ -902,7 +902,7 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                                 .input(zItems.TREATED_CORK.get())
                                 .output(LibItems.SAWDUST.get(), 6)
                                 .unlockedBy(getHasName(zItems.TREATED_CORK.get()), has(zItems.TREATED_CORK.get()))
-                                .save(output);
+                                .save(output,"_from_treated_cork");
 
                 MillstoneBuilder.of(registries)
                                 .input(ItemTags.WOOL_CARPETS)
