@@ -5,6 +5,7 @@ import static com.synergy.vintagetech.Main.MODULE_ID;
 import java.util.concurrent.CompletableFuture;
 import com.devdyna.cakesticklib.api.datagen.RecipeGenerators;
 import com.devdyna.cakesticklib.api.utils.x;
+import com.devdyna.cakesticklib.setup.common.recipes.jei_modifier.JeiModiferRecipeBuilder;
 import com.devdyna.cakesticklib.setup.common.recipes.tool_durability.DurabilityConsumeBuilder;
 import com.devdyna.cakesticklib.setup.registry.LibFluids;
 import com.devdyna.cakesticklib.setup.registry.LibItems;
@@ -662,7 +663,7 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                                 .input(ItemTags.LOGS)
                                 .output(LibItems.SAWDUST.get(), 4)
                                 .unlockedBy(getHasName(ItemTags.LOGS), has(ItemTags.LOGS))
-                                .save(output,"_from_logs");
+                                .save(output, "_from_logs");
 
                 MillstoneBuilder.of(registries)
                                 .input(Tags.Items.GEMS_QUARTZ)
@@ -783,7 +784,7 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
 
                 CrucibleBuilder.of(registries)
                                 .add(zItems.CORK.get(), 8)
-                                .add(zItems.GLUE.get(),2)
+                                .add(zItems.GLUE.get(), 2)
                                 .fluid(Tags.Fluids.WATER, 250)
                                 .output(zItems.TREATED_CORK.get(), 2, 1f)
                                 .output(zItems.TREATED_CORK.get(), 1, 0.75f)
@@ -902,7 +903,7 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                                 .input(zItems.TREATED_CORK.get())
                                 .output(LibItems.SAWDUST.get(), 16)
                                 .unlockedBy(getHasName(zItems.TREATED_CORK.get()), has(zItems.TREATED_CORK.get()))
-                                .save(output,"_from_treated_cork");
+                                .save(output, "_from_treated_cork");
 
                 MillstoneBuilder.of(registries)
                                 .input(ItemTags.WOOL_CARPETS)
