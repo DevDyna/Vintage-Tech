@@ -781,6 +781,17 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                                 .unlockedBy(zItems.MILK_CURD.get())
                                 .save(output, "_from_cheese_curd");
 
+                CrucibleBuilder.of(registries)
+                                .add(zItems.CORK.get(), 8)
+                                .add(zItems.GLUE.get(),2)
+                                .fluid(Tags.Fluids.WATER, 250)
+                                .output(zItems.TREATED_CORK.get(), 2, 1f)
+                                .output(zItems.TREATED_CORK.get(), 1, 0.75f)
+                                .output(zItems.CORK.get(), 1, 0.15f)
+                                .output(LibFluids.LATEX.getFluid(), 150)
+                                .unlockedBy(zItems.CORK.get())
+                                .save(output);
+
                 CrushingTubBuilder.of(registries)
                                 .requireMesh()
                                 .input(zItems.CHEESE_CURD.get())
@@ -885,6 +896,12 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                                 .fluid(zFluids.WHEY.getFluid(), 250)
                                 .output(zItems.CONDENSED_WHEY.get(), 1)
                                 .unlockedBy(Items.MILK_BUCKET)
+                                .save(output);
+
+                MillstoneBuilder.of(registries)
+                                .input(zItems.TREATED_CORK.get())
+                                .output(LibItems.SAWDUST.get(), 6)
+                                .unlockedBy(getHasName(zItems.TREATED_CORK.get()), has(zItems.TREATED_CORK.get()))
                                 .save(output);
 
                 MillstoneBuilder.of(registries)

@@ -116,6 +116,12 @@ public class DataMaps extends DataMapProvider {
                                                 false, AlwaysCondition.INSTANCE)
                                 .add(zItems.MESH.getId(),
                                                 new FurnaceFuel(AbstractFurnaceBlockEntity.BURN_TIME_STANDARD / 2),
+                                                false, AlwaysCondition.INSTANCE)
+                                .add(zItems.CORK.getId(),
+                                                new FurnaceFuel(AbstractFurnaceBlockEntity.BURN_TIME_STANDARD * 5),
+                                                false, AlwaysCondition.INSTANCE)
+                                .add(zItems.TREATED_CORK.getId(),
+                                                new FurnaceFuel(AbstractFurnaceBlockEntity.BURN_TIME_STANDARD * 25),
                                                 false, AlwaysCondition.INSTANCE);
 
                 // TODO rework to make it like strippable
