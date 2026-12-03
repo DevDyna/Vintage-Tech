@@ -13,9 +13,11 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -39,6 +41,21 @@ public class WoodenBeam extends Block implements RopeHandler {
                 .setValue(Y, true)
                 .setValue(Z, false)
                 .setValue(HAS_ROPE, false));
+    }
+
+    @Override
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        return switch (rotation) {
+            case NONE -> state;
+            case CLOCKWISE_90 -> state.setValue(X, state.getValue(Z)).setValue(Z, state.getValue(X));
+            case CLOCKWISE_180 -> state;
+            case COUNTERCLOCKWISE_90 -> state.setValue(X, state.getValue(Z)).setValue(Z, state.getValue(X));
+        };
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, LevelAccessor level, BlockPos pos, Rotation rotation) {
+        return rotate(state, rotation);
     }
 
     @Override
@@ -77,8 +94,7 @@ public class WoodenBeam extends Block implements RopeHandler {
         return s.setValue(HAS_ROPE, hasRope(l, p, s))
                 .setValue(X, hasBeam(l, p, Axis.X) || s.getValue(X))
                 .setValue(Y, hasBeam(l, p, Axis.Y) || s.getValue(Y))
-                .setValue(Z, hasBeam(l, p, Axis.Z) || s.getValue(Z))
-                ;
+                .setValue(Z, hasBeam(l, p, Axis.Z) || s.getValue(Z));
     }
 
     private boolean hasBeam(LevelReader level, BlockPos pos, Axis axis) {
@@ -101,7 +117,6 @@ public class WoodenBeam extends Block implements RopeHandler {
 
         return hasRope(level, pos, axis.toArray(Axis[]::new));
     }
-
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
