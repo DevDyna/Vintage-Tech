@@ -176,7 +176,7 @@ public class zItems {
         public static final DeferredHolder<Item, Item> SULFUR_GOO = zItem.registerItem("sulfur_goo",
                         p -> new SulfurGooItem(p));
 
-                        //TODO IMPLEMENT CORK
+                       
         public static final DeferredHolder<Item, Item> CORK = zItem.registerSimpleItem("cork");
         public static final DeferredHolder<Item, Item> TREATED_CORK = zItem.registerSimpleItem("treated_cork");
 
