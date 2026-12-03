@@ -900,7 +900,7 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
 
                 MillstoneBuilder.of(registries)
                                 .input(zItems.TREATED_CORK.get())
-                                .output(LibItems.SAWDUST.get(), 6)
+                                .output(LibItems.SAWDUST.get(), 16)
                                 .unlockedBy(getHasName(zItems.TREATED_CORK.get()), has(zItems.TREATED_CORK.get()))
                                 .save(output,"_from_treated_cork");
 
