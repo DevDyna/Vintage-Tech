@@ -923,6 +923,12 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                                 .unlockedBy(Items.SLIME_BALL)
                                 .save(output);
 
+                JeiModiferRecipeBuilder.of(registries)
+                                .strippable(zTrees.CORK_OAK.getStrippedLog().get())
+                                .outputChance(zItems.CORK.get(), 2, 0.75f)
+                                .unlockedBy()
+                                .save(output);
+
         }
 
         public static final class RecipeRunner extends RecipeProvider.Runner {
