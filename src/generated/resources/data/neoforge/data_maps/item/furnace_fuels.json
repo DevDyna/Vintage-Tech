@@ -16,6 +16,14 @@
       ],
       "burn_time": 800
     },
+    "vintagetech:cork": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:always"
+        }
+      ],
+      "burn_time": 1000
+    },
     "vintagetech:cork_oak_hanging_sign": {
       "neoforge:conditions": [
         {
@@ -87,6 +95,14 @@
         }
       ],
       "burn_time": 200
+    },
+    "vintagetech:treated_cork": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:always"
+        }
+      ],
+      "burn_time": 5000
     }
   }
 }

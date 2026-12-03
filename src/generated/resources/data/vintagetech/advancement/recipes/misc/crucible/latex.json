@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_logs": {
+    "cork": {
       "conditions": {
         "items": [
           {
-            "items": "#minecraft:logs"
+            "items": "vintagetech:cork"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "vintagetech:millstone/sawdust"
+        "recipe": "vintagetech:crucible/latex"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_logs"
+      "cork"
     ]
   ],
   "rewards": {
     "recipes": [
-      "vintagetech:millstone/sawdust"
+      "vintagetech:crucible/latex"
     ]
   }
 }
