@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Optional;
 
 import com.devdyna.cakesticklib.api.RandomUtil;
-import com.devdyna.cakesticklib.api.aspect.logic.*;
+import com.devdyna.cakesticklib.api.attachments.blockentity.*;
 import com.devdyna.cakesticklib.api.primitive.Ticker;
 import com.devdyna.cakesticklib.setup.registry.LibHandlers;
 import com.devdyna.cakesticklib.api.recipe.recipeOutput.ChanceOutput;

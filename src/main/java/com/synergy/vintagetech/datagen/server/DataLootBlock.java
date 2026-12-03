@@ -3,9 +3,9 @@ package com.synergy.vintagetech.datagen.server;
 import java.util.*;
 import java.util.function.Predicate;
 
+import com.devdyna.cakesticklib.api.datagen.LootGenerator;
 import com.devdyna.cakesticklib.api.utils.ArrayUtils;
 import com.devdyna.cakesticklib.api.utils.EnchantUtil;
-import com.devdyna.cakesticklib.api.utils.LootTableHelper;
 import com.synergy.vintagetech.api.factories.cheese.BaseCheeseBlock;
 import com.synergy.vintagetech.api.factories.trees.TreeFactory;
 import com.synergy.vintagetech.api.factories.trees.TreeSet;
@@ -38,7 +38,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePrope
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
-public class DataLootBlock extends BlockLootSubProvider {
+public class DataLootBlock extends BlockLootSubProvider implements LootGenerator{
 
         public DataLootBlock(HolderLookup.Provider l) {
                 super(Set.of(), FeatureFlags.DEFAULT_FLAGS, l);
@@ -46,7 +46,7 @@ public class DataLootBlock extends BlockLootSubProvider {
 
         @Override
         protected Iterable<Block> getKnownBlocks() {
-                return LootTableHelper.getValidBlocks(zBlocks.zBlock, zBlocks.zBlockItem, zBlocks.zTreeBlock);
+                return getAllBlocks(zBlocks.zBlock, zBlocks.zBlockItem, zBlocks.zTreeBlock);
         }
 
         List<Block> BLACKLIST = ArrayUtils.concat(TreeFactory.getAll()
@@ -69,7 +69,7 @@ public class DataLootBlock extends BlockLootSubProvider {
                         dropOther(tree.getWallHangingSign().get(), tree.getHangingSign().get());
                 }
 
-                LootTableHelper.getValidBlocks(zBlocks.zBlockItem)
+                getAllBlocks(zBlocks.zBlockItem)
                                 .stream().filter(Predicate.not(BLACKLIST::contains)).forEach(this::dropSelf);
 
                 add(zBlocks.CAVE_WHEAT.get(), createCropDrops(zBlocks.CAVE_WHEAT.get(),

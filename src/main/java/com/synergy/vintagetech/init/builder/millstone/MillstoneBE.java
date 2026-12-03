@@ -2,7 +2,7 @@ package com.synergy.vintagetech.init.builder.millstone;
 
 import java.util.Optional;
 
-import com.devdyna.cakesticklib.api.aspect.logic.*;
+import com.devdyna.cakesticklib.api.attachments.blockentity.*;
 import com.devdyna.cakesticklib.api.primitive.Ticker;
 import com.devdyna.cakesticklib.api.recipe.recipeInput.ItemInput;
 import com.devdyna.cakesticklib.api.templates.SynchedBlockEntity;

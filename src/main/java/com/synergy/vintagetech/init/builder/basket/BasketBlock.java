@@ -2,8 +2,7 @@ package com.synergy.vintagetech.init.builder.basket;
 
 import java.util.List;
 
-import com.devdyna.cakesticklib.api.aspect.logic.BlockItemKeeper;
-
+import com.devdyna.cakesticklib.api.attachments.block.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;

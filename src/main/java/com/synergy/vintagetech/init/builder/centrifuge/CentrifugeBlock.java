@@ -4,10 +4,8 @@ import java.util.Map;
 
 import org.jspecify.annotations.Nullable;
 
-import com.devdyna.cakesticklib.api.aspect.logic.BucketInteraction;
-import com.devdyna.cakesticklib.api.aspect.logic.FluidClearableTank;
-import com.devdyna.cakesticklib.api.aspect.logic.FluidTooltipWhenEmpty;
-import com.devdyna.cakesticklib.api.aspect.logic.Tickable;
+import com.devdyna.cakesticklib.api.attachments.block.*;
+import com.devdyna.cakesticklib.api.attachments.blockentity.Tickable;
 import com.synergy.vintagetech.api.factories.transmission.MonoDirectionalAxleBlock;
 
 import net.minecraft.core.BlockPos;

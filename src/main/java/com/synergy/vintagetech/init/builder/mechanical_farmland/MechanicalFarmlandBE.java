@@ -3,7 +3,7 @@ package com.synergy.vintagetech.init.builder.mechanical_farmland;
 import java.util.Optional;
 
 import com.devdyna.cakesticklib.api.ItemLogisticUtils;
-import com.devdyna.cakesticklib.api.aspect.logic.SimpleFluidStorage;
+import com.devdyna.cakesticklib.api.attachments.blockentity.*;
 import com.devdyna.cakesticklib.api.factories.plants.VanillaPlants;
 import com.devdyna.cakesticklib.api.recipe.recipeInput.FluidInput;
 import com.devdyna.cakesticklib.setup.registry.LibHandlers;
