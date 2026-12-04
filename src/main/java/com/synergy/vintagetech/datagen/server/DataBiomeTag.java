@@ -31,10 +31,7 @@ public class DataBiomeTag extends BiomeTagsProvider {
                                 .addTag(Tags.Biomes.IS_WINDSWEPT);
 
                 tag(zTags.Biomes.CORK_OAK_TREE_SPAWN)
-                                .addTag(Tags.Biomes.IS_SAVANNA)
-                                .addTag(Tags.Biomes.IS_SWAMP)
-                                .addTag(Tags.Biomes.IS_BEACH)
-                                .addTag(Tags.Biomes.IS_WINDSWEPT);
+                                .addTag(Tags.Biomes.IS_TAIGA);
 
                 tag(zTags.Biomes.OLIVE_TREE_COMMON_SPAWN)
                                 .addTag(Tags.Biomes.IS_DARK_FOREST)
