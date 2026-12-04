@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "vintagetech:millstone/sawdust_from_treated_cork"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_treated_cork": {
+      "conditions": {
+        "items": [
+          {
+            "items": "vintagetech:treated_cork"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_treated_cork"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "vintagetech:millstone/sawdust_from_treated_cork"
+    ]
+  }
+}

@@ -188,6 +188,9 @@ public class zTags {
                 public static final TagKey<Biome> CAVE_WHEAT_SPAWN = RegistryUtils.tagBiome(MODULE_ID,
                                 "worldgen/cave_wheat");
 
+                public static final TagKey<Biome> CORK_OAK_TREE_SPAWN = RegistryUtils.tagBiome(MODULE_ID,
+                                "worldgen/cork_oak_tree");
+
                 public static final TagKey<Biome> IRONWOOD_TREE_SPAWN = RegistryUtils.tagBiome(MODULE_ID,
                                 "worldgen/ironwood_tree");
 
@@ -205,6 +208,12 @@ public class zTags {
 
                 public static final TagKey<Biome> SALT_DEPOSIT_SPAWN = RegistryUtils.tagBiome(MODULE_ID,
                                 "worldgen/salt_deposit");
+
+                public static final TagKey<Biome> BAMBOO_ARCH_SPAWN = RegistryUtils.tagBiome(MODULE_ID,
+                                "worldgen/bamboo_arch");
+
+                public static final TagKey<Biome> BURIED_POT_SPAWN = RegistryUtils.tagBiome(MODULE_ID,
+                                "worldgen/buried_pot");
 
         }
 

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.9.0",
+  "credit": "Made with Blockbench",
+  "render_type": "cutout",
+  "parent": "block/block",
+  "textures": { "down": "#end", "particle": "#side", "north": "#side" },
+  "elements": [
+    {
+      "from": [1, 0, 1],
+      "to": [15, 16, 15],
+      "faces": {
+        "north": {
+          "uv": [1, 0, 15, 16],
+          "texture": "#north"
+        },
+        "east": {
+          "uv": [1, 0, 15, 16],
+          "texture": "#north"
+        },
+        "south": {
+          "uv": [1, 0, 15, 16],
+          "texture": "#north"
+        },
+        "west": {
+          "uv": [1, 0, 15, 16],
+          "texture": "#north"
+        },
+        "up": { "uv": [1, 1, 15, 15], "texture": "#down" },
+        "down": { "uv": [1, 1, 15, 15], "texture": "#down" }
+      }
+    }
+  ]
+}

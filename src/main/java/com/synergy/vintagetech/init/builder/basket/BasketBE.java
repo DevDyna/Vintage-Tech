@@ -1,8 +1,7 @@
 package com.synergy.vintagetech.init.builder.basket;
 
-import com.devdyna.cakesticklib.api.aspect.logic.DropCollector;
-import com.devdyna.cakesticklib.api.aspect.logic.ItemStorageBlock;
-import com.devdyna.cakesticklib.api.aspect.logic.NoGuiStorage;
+
+import com.devdyna.cakesticklib.api.attachments.blockentity.*;
 import com.devdyna.cakesticklib.api.templates.SynchedBlockEntity;
 import com.devdyna.cakesticklib.setup.registry.LibHandlers;
 import com.synergy.vintagetech.init.types.zBlockEntities;

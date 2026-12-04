@@ -6,6 +6,7 @@ import com.synergy.vintagetech.init.Material;
 import com.synergy.vintagetech.init.builder.basket.BasketBlock;
 import com.synergy.vintagetech.init.builder.centrifuge.CentrifugeBlock;
 import com.synergy.vintagetech.init.builder.cheese.*;
+import com.synergy.vintagetech.init.builder.cork_oak.WaxedCorkOakStrippedLog;
 import com.synergy.vintagetech.init.builder.creative_engine.CreativeEngineBlock;
 import com.synergy.vintagetech.init.builder.crucible.CrucibleBlock;
 import com.synergy.vintagetech.init.builder.crushing_tub.CrushingTubBlock;
@@ -15,10 +16,10 @@ import com.synergy.vintagetech.init.builder.electric_motor.ElectricMotorBlock;
 import com.synergy.vintagetech.init.builder.evaporation_basin.EvaporationBasinBlock;
 import com.synergy.vintagetech.init.builder.fan.FanBlock;
 import com.synergy.vintagetech.init.builder.mechanical_farmland.MechanicalFarmlandBlock;
+import com.synergy.vintagetech.init.builder.mechanical_saw.MechanicalSawBlock;
 import com.synergy.vintagetech.init.builder.millstone.MillstoneBlock;
 import com.synergy.vintagetech.init.builder.plants.*;
 import com.synergy.vintagetech.init.builder.*;
-import com.synergy.vintagetech.init.builder.saw.SawBlock;
 import com.synergy.vintagetech.init.builder.transmission.*;
 import com.synergy.vintagetech.init.builder.treetap.TreeTapBlock;
 import com.synergy.vintagetech.init.builder.windmill.WindmillBlock;
@@ -31,6 +32,8 @@ import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.core.Direction;
 
 public class zBlocks {
 
@@ -53,9 +56,9 @@ public class zBlocks {
         public static final DeferredHolder<Block, Block> WINDMILL = Material.registerItemBlock("windmill",
                         p -> new WindmillBlock(p
                                         .strength(2.0F, 3.0F)
-                                        .sound(SoundType.WOOD)
+                                        .sound(SoundType.CHAIN)
                                         .ignitedByLava()
-                                        .mapColor(MapColor.WOOD)));
+                                        .mapColor(MapColor.METAL)));
 
         public static final DeferredHolder<Block, Block> CREATIVE_ENGINE = Material.registerItemBlock("creative_engine",
                         p -> new CreativeEngineBlock(p));
@@ -93,7 +96,7 @@ public class zBlocks {
 
         // machines
         public static final DeferredHolder<Block, Block> SAW = Material.registerItemBlock("saw",
-                        p -> new SawBlock(p
+                        p -> new MechanicalSawBlock(p
                                         .mapColor(MapColor.WOOD)
                                         .strength(2.0F)
                                         .sound(SoundType.WOOD)
@@ -257,6 +260,16 @@ public class zBlocks {
                                         .sound(SoundType.GRAVEL)
                                         .isViewBlocking((a, b, c) -> true)
                                         .isSuffocating((a, b, c) -> true)));
+
+        public static final DeferredHolder<Block, Block> WAXED_CORK_OAK_STRIPPED_LOG = Material.registerItemBlock(
+                        "waxed_stripped_cork_oak_log",
+                        p -> new WaxedCorkOakStrippedLog(p
+                                        .mapColor(s -> s.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y
+                                                        ? MapColor.COLOR_BROWN
+                                                        : MapColor.COLOR_ORANGE)
+                                        .strength(2.0F, 3.0F)
+                                        .sound(SoundType.WOOD)
+                                        .ignitedByLava()));
 
         // renderer
         public static final DeferredHolder<Block, Block> RENDER_HALF_AXLE = Material.renderBlock("render_half_axle");

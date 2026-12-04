@@ -3,15 +3,19 @@ package com.synergy.vintagetech.init.types;
 import static com.synergy.vintagetech.Main.MODULE_ID;
 
 import com.devdyna.cakesticklib.api.RegistryUtils;
-import com.synergy.vintagetech.api.datagen.builders.OliveTrunkPlacer;
+import com.devdyna.cakesticklib.api.utils.x;
+import com.synergy.vintagetech.api.datagen.builders.*;
 import com.synergy.vintagetech.api.datagen.builders.deposits.DepositFeature;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
-import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.*;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
-import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.minecraft.world.level.levelgen.placement.*;
+import net.minecraft.world.level.levelgen.structure.*;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
+import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -21,6 +25,66 @@ public class zWorldGenFeatures {
         public static void register(IEventBus bus) {
                 TrunkPlacer.register(bus);
                 Features.register(bus);
+                // unused
+                StructureTypes.register(bus);
+                StructurePieces.register(bus);
+        }
+
+        // TODO deprecate RegistryUtils to x.key or something else
+
+        public class Structures {
+                public static final ResourceKey<Structure> BAMBOO_ARCH = x.key(Registries.STRUCTURE,
+                                x.rl(MODULE_ID, "bamboo_arch"));
+
+                public static final ResourceKey<Structure> BURIED_POT = x.key(Registries.STRUCTURE,
+                                x.rl(MODULE_ID, "buried_pot"));
+
+        }
+
+        public class StructureSets {
+
+                public static final ResourceKey<StructureSet> BAMBOO_ARCH = x.key(Registries.STRUCTURE_SET,
+                                x.rl(MODULE_ID, "bamboo_arch"));
+
+                public static final ResourceKey<StructureSet> BURIED_POT = x.key(Registries.STRUCTURE_SET,
+                                x.rl(MODULE_ID, "buried_pot"));
+
+        }
+
+        public class TemplatePools {
+
+                public static final ResourceKey<StructureTemplatePool> BAMBOO_ARCH = x.key(Registries.TEMPLATE_POOL,
+                                x.rl(MODULE_ID, "bamboo_arch"));
+
+                public static final ResourceKey<StructureTemplatePool> BURIED_POT_MIDDLE = x.key(
+                                Registries.TEMPLATE_POOL,
+                                x.rl(MODULE_ID, "buried_pot/middle"));
+
+                public static final ResourceKey<StructureTemplatePool> BURIED_POT_TOP = x.key(Registries.TEMPLATE_POOL,
+                                x.rl(MODULE_ID, "buried_pot/top"));
+
+        }
+
+        public class StructureTypes {
+                public static void register(IEventBus bus) {
+                        zStructures.register(bus);
+                }
+
+                public static final DeferredRegister<StructureType<?>> zStructures = DeferredRegister
+                                .create(BuiltInRegistries.STRUCTURE_TYPE, MODULE_ID);
+                // unused
+
+        }
+
+        public class StructurePieces {
+                public static void register(IEventBus bus) {
+                        zPieces.register(bus);
+                }
+
+                public static final DeferredRegister<StructurePieceType> zPieces = DeferredRegister
+                                .create(BuiltInRegistries.STRUCTURE_PIECE, MODULE_ID);
+
+                // unused
         }
 
         public class Features {
@@ -53,6 +117,9 @@ public class zWorldGenFeatures {
                 public static final ResourceKey<PlacedFeature> IRONWOOD = RegistryUtils
                                 .createPlacedFeature(MODULE_ID, "ironwood_tree");
 
+                public static final ResourceKey<PlacedFeature> CORK_OAK = RegistryUtils
+                                .createPlacedFeature(MODULE_ID, "cork_oak_tree");
+
                 public static final ResourceKey<PlacedFeature> OLIVE_COMMON = RegistryUtils
                                 .createPlacedFeature(MODULE_ID, "olive_tree/common");
 
@@ -83,6 +150,9 @@ public class zWorldGenFeatures {
         }
 
         public class ConfiguredFeatures {
+                public static final ResourceKey<ConfiguredFeature<?, ?>> CORK_OAK = RegistryUtils
+                                .createConfiguredFeature(MODULE_ID, "cork_oak_tree");
+
                 public static final ResourceKey<ConfiguredFeature<?, ?>> IRONWOOD = RegistryUtils
                                 .createConfiguredFeature(MODULE_ID, "ironwood_tree");
 
@@ -115,6 +185,9 @@ public class zWorldGenFeatures {
         public class BiomeModifiers {
                 public static final ResourceKey<BiomeModifier> IRONWOOD = RegistryUtils
                                 .createBiomeModifier(MODULE_ID, "ironwood_tree");
+
+                public static final ResourceKey<BiomeModifier> CORK_OAK = RegistryUtils
+                                .createBiomeModifier(MODULE_ID, "cork_oak_tree");
 
                 public static final ResourceKey<BiomeModifier> OLIVE_COMMON = RegistryUtils
                                 .createBiomeModifier(MODULE_ID, "olive_tree/common");

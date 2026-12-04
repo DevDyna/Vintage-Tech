@@ -12,6 +12,7 @@ import com.synergy.vintagetech.api.factories.trees.TreeSet;
 import com.synergy.vintagetech.init.types.zBlocks;
 import com.synergy.vintagetech.init.types.zItems;
 import com.synergy.vintagetech.init.types.zTags;
+import com.synergy.vintagetech.init.types.zTrees;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderLookup.Provider;
@@ -102,6 +103,8 @@ public class DataItemTag extends ItemTagsProvider {
                 tag(zTags.Items.UNSUSPICIOUS_ITEMS)
                                 .add(LibItems.CAKE_STICK.get())
                                 .addTag(Tags.Items.MUSIC_DISCS);
+
+                tag(zTrees.CORK_OAK.getItemTag()).add(zBlocks.WAXED_CORK_OAK_STRIPPED_LOG.get().asItem());
 
         }
 

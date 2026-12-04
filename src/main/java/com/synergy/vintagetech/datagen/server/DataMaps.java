@@ -4,10 +4,10 @@ import java.util.concurrent.CompletableFuture;
 
 import com.synergy.vintagetech.api.factories.beams.BeamFactory;
 import com.synergy.vintagetech.api.factories.trees.TreeFactory;
-import com.synergy.vintagetech.api.factories.trees.TreeSet;
 import com.synergy.vintagetech.init.types.zBlocks;
 import com.synergy.vintagetech.init.types.zItems;
 import com.synergy.vintagetech.init.types.zTags;
+import com.synergy.vintagetech.init.types.zTrees;
 
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
@@ -18,6 +18,7 @@ import net.neoforged.neoforge.registries.datamaps.builtin.Compostable;
 import net.neoforged.neoforge.registries.datamaps.builtin.FurnaceFuel;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import net.neoforged.neoforge.registries.datamaps.builtin.Strippable;
+import net.neoforged.neoforge.registries.datamaps.builtin.Waxable;
 
 public class DataMaps extends DataMapProvider {
 
@@ -31,6 +32,7 @@ public class DataMaps extends DataMapProvider {
                 var strippable = builder(NeoForgeDataMaps.STRIPPABLES);
                 var compostable = builder(NeoForgeDataMaps.COMPOSTABLES);
                 var furnace_fuels = builder(NeoForgeDataMaps.FURNACE_FUELS);
+                var waxable = builder(NeoForgeDataMaps.WAXABLES);
 
                 furnace_fuels.add(zTags.Items.BEAMS_THAT_BURN,
                                 new FurnaceFuel(AbstractFurnaceBlockEntity.BURN_TIME_STANDARD * 3 / 4),
@@ -51,26 +53,26 @@ public class DataMaps extends DataMapProvider {
 
                 }
 
-                for (TreeSet tree : TreeFactory.getAll()) {
-                        strippable.add(tree.log().getId(),
-                                        new Strippable(tree.strippedLog().get()),
+                for (var tree : TreeFactory.getAll()) {
+                        strippable.add(tree.getLog().getId(),
+                                        new Strippable(tree.getStrippedLog().get()),
                                         false, AlwaysCondition.INSTANCE)
-                                        .add(tree.wood().getId(),
-                                                        new Strippable(tree.strippedWood().get()),
+                                        .add(tree.getWood().getId(),
+                                                        new Strippable(tree.getStrippedWood().get()),
                                                         false, AlwaysCondition.INSTANCE);
 
-                        compostable.add(tree.leaves().getId(),
+                        compostable.add(tree.getLeaves().getId(),
                                         new Compostable(0.3F, false),
                                         false, AlwaysCondition.INSTANCE)
-                                        .add(tree.sapling().getId(),
+                                        .add(tree.getSapling().getId(),
                                                         new Compostable(0.3F, false),
                                                         false, AlwaysCondition.INSTANCE);
 
-                        furnace_fuels.add(tree.signItem().getId(),
+                        furnace_fuels.add(tree.getSignItem().getId(),
                                         new FurnaceFuel(AbstractFurnaceBlockEntity.BURN_TIME_STANDARD),
                                         false, AlwaysCondition.INSTANCE);
 
-                        furnace_fuels.add(tree.hangingSignItem().getId(),
+                        furnace_fuels.add(tree.getHangingSignItem().getId(),
                                         new FurnaceFuel(AbstractFurnaceBlockEntity.BURN_TIME_STANDARD),
                                         false, AlwaysCondition.INSTANCE);
 
@@ -114,7 +116,18 @@ public class DataMaps extends DataMapProvider {
                                                 false, AlwaysCondition.INSTANCE)
                                 .add(zItems.MESH.getId(),
                                                 new FurnaceFuel(AbstractFurnaceBlockEntity.BURN_TIME_STANDARD / 2),
+                                                false, AlwaysCondition.INSTANCE)
+                                .add(zItems.CORK.getId(),
+                                                new FurnaceFuel(AbstractFurnaceBlockEntity.BURN_TIME_STANDARD * 5),
+                                                false, AlwaysCondition.INSTANCE)
+                                .add(zItems.TREATED_CORK.getId(),
+                                                new FurnaceFuel(AbstractFurnaceBlockEntity.BURN_TIME_STANDARD * 25),
                                                 false, AlwaysCondition.INSTANCE);
+
+              
+                waxable.add(zTrees.CORK_OAK.getStrippedLog().getKey(),
+                                new Waxable(zBlocks.WAXED_CORK_OAK_STRIPPED_LOG.get()), false,
+                                AlwaysCondition.INSTANCE);
 
         }
 

@@ -2,9 +2,7 @@ package com.synergy.vintagetech.init.builder.evaporation_basin;
 
 import javax.annotation.Nullable;
 
-import com.devdyna.cakesticklib.api.aspect.logic.BucketInteraction;
-import com.devdyna.cakesticklib.api.aspect.logic.FluidClearableTank;
-import com.devdyna.cakesticklib.api.aspect.logic.FluidTooltipWhenEmpty;
+import com.devdyna.cakesticklib.api.attachments.block.*;
 import com.devdyna.cakesticklib.api.templates.TickingBlock;
 
 import net.minecraft.core.BlockPos;

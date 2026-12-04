@@ -2,8 +2,6 @@ package com.synergy.vintagetech.datagen.client;
 
 import static com.synergy.vintagetech.Main.MODULE_ID;
 
-import java.util.Optional;
-
 import com.synergy.vintagetech.api.datagen.BlockModelUtils;
 import com.synergy.vintagetech.api.datagen.ItemModelUtil;
 import com.synergy.vintagetech.api.factories.beams.BeamFactory;
@@ -17,6 +15,7 @@ import com.synergy.vintagetech.init.builder.plants.BlueBerry;
 import com.synergy.vintagetech.init.builder.plants.Hemp;
 import com.synergy.vintagetech.init.types.zBlocks;
 import com.synergy.vintagetech.init.types.zItems;
+import com.synergy.vintagetech.init.types.zTrees;
 
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -27,7 +26,6 @@ import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.data.models.model.ModelLocationUtils;
-import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
@@ -54,11 +52,11 @@ public class DataModel extends ModelProvider {
                                 .forEach(i -> itemModels.generateFlatItem(i.get(), ModelTemplates.FLAT_ITEM));
 
                 for (var beam : BeamFactory.getAll())
-                        beam.createModels(blockModels);
+                        beam.createModels(blockModels, itemModels);
 
                 zItems.zBucketItems.getEntries()
                                 .forEach(b -> ItemModelUtil.createBucketItem(itemModels, b.get()));
-                
+
                 zBlocks.zBlockFluids.getEntries().forEach(b -> blockModels.createParticleOnlyBlock(b.get())
 
                 // ModelUtils.fluid(blockModels, b.get(), MODULE_ID)
@@ -93,6 +91,14 @@ public class DataModel extends ModelProvider {
                 BlockModelUtils.simplePlain(blockModels, zBlocks.CREATIVE_ENGINE);
                 // BlockModelUtils.simplePlain(blockModels, zBlocks.HYDRAULIC_PRESS);
                 // BlockModelUtils.simplePlain(blockModels, zBlocks.TURNTABLE);
+
+                BlockModelUtils.createThinColumnBlock(blockModels, zTrees.CORK_OAK.getStrippedLog().get(),
+                                x.rl(MODULE_ID, "block/stripped_cork_oak_log"),
+                                x.rl(MODULE_ID, "block/stripped_cork_oak_log_top"));
+
+                BlockModelUtils.createThinColumnBlock(blockModels, zBlocks.WAXED_CORK_OAK_STRIPPED_LOG.get(),
+                                x.rl(MODULE_ID, "block/stripped_cork_oak_log"),
+                                x.rl(MODULE_ID, "block/stripped_cork_oak_log_top"));
 
                 blockModels.blockStateOutput.accept(
                                 MultiPartGenerator.multiPart(zBlocks.CRUSHING_TUB.get())
@@ -147,7 +153,7 @@ public class DataModel extends ModelProvider {
                                                                                                                                                 "block/lavender/2"))),
                                                                                                                 blockModels.modelOutput)))));
 
-                BlockModelUtils.createRopeBeamBlock(blockModels, zBlocks.AXLE.get());
+                BlockModelUtils.createAxleBeamBlock(blockModels, zBlocks.AXLE.get());
 
                 BlockModelUtils.createGearShiftBlock(blockModels, zBlocks.GEARSHIFT.get());
                 BlockModelUtils.createClutchBlock(blockModels, zBlocks.CLUTCH.get());
@@ -259,24 +265,9 @@ public class DataModel extends ModelProvider {
                 // itemModels.generateFlatItem(zBlocks.NODE.get().asItem(),
                 // ModelTemplates.FLAT_ITEM);
 
-                itemModels.itemModelOutput.accept(zBlocks.AXLE.get().asItem(),
-                                ItemModelUtils.plainModel(
-                                                new ModelTemplate(
-                                                                Optional.of(x.rl(MODULE_ID,
-                                                                                "block/template/beam")),
-                                                                Optional.empty(),
-                                                                TextureSlot.TOP, TextureSlot.SIDE)
-                                                                .create(x.rl(MODULE_ID, "block/axle"),
-                                                                                new TextureMapping()
-                                                                                                .put(TextureSlot.TOP,
-                                                                                                                new Material(x.rl(
-                                                                                                                                MODULE_ID,
-                                                                                                                                "block/beam/axle")))
-                                                                                                .put(TextureSlot.SIDE,
-                                                                                                                new Material(x.rl(
-                                                                                                                                MODULE_ID,
-                                                                                                                                "block/beam/axle"))),
-                                                                                itemModels.modelOutput)));
+                ItemModelUtil.createBeamItem(itemModels, zBlocks.AXLE.get(),
+                                x.rl(MODULE_ID, "block/beam/axle"),
+                                x.rl(MODULE_ID, "block/beam/axle"));
 
                 itemModels.itemModelOutput.accept(zBlocks.WINDMILL.get().asItem(),
                                 ItemModelUtils.plainModel(x.rl(MODULE_ID, "item/windmill")));

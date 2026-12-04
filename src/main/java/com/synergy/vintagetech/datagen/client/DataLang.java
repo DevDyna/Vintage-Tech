@@ -6,9 +6,8 @@ import java.util.List;
 
 import com.devdyna.cakesticklib.CakeStickLib;
 import com.devdyna.cakesticklib.api.datagen.LangGenerators;
-import com.devdyna.cakesticklib.api.datagen.LangUtils;
-import com.devdyna.cakesticklib.api.datagen.LangUtils.TipColors;
-import com.devdyna.cakesticklib.api.utils.StringUtil;
+import com.devdyna.cakesticklib.api.utils.TipColors;
+import com.devdyna.cakesticklib.api.utils.x;
 import com.synergy.vintagetech.init.types.zBlocks;
 import com.synergy.vintagetech.init.types.zItems;
 import com.synergy.vintagetech.init.types.zFluids;
@@ -28,20 +27,20 @@ public class DataLang extends LanguageProvider implements LangGenerators {
         protected void addTranslations() {
 
                 zBlocks.zRender.getEntries()
-                                .forEach(b -> addBlock(b, LangUtils.TipColors.RED + "DEV BLOCK ONLY, DON'T USE!"));
+                                .forEach(b -> addBlock(b, TipColors.RED + "DEV BLOCK ONLY, DON'T USE!"));
                 zFluids.zFluidTypes.getEntries()
-                                .forEach(f -> addFluid(f.get(), named(f).replace(" Type", "")));
-                zItems.zBucketItems.getEntries().forEach(i -> addItem(i, named(i)));
-                zBlocks.zBlockItem.getEntries().forEach(b -> addBlock(b, named(b)));
-                zItems.zItem.getEntries().forEach(b -> addItem(b, named(b)));
-                zBlocks.zBlockFluids.getEntries().forEach(b -> addBlock(b, named(b)));
+                                .forEach(f -> addFluid(f.get(), x.display(f).replace(" Type", "")));
+                zItems.zBucketItems.getEntries().forEach(i -> addItem(i, x.display(i)));
+                zBlocks.zBlockItem.getEntries().forEach(b -> addBlock(b, x.display(b)));
+                zItems.zItem.getEntries().forEach(b -> addItem(b, x.display(b)));
+                zBlocks.zBlockFluids.getEntries().forEach(b -> addBlock(b, x.display(b)));
 
                 // crops blocks required
                 List.of(
                                 zBlocks.HEMP,
                                 zBlocks.ALOE_PLANT,
                                 zBlocks.BLUEBERRY_BUSH,
-                                zBlocks.CAVE_WHEAT).forEach(b -> addBlock(b, named(b)));
+                                zBlocks.CAVE_WHEAT).forEach(b -> addBlock(b, x.display(b)));
 
                 add(MODULE_ID + ".jei.alias.rpm.base", "Mechanical Rotation Block");
                 add(MODULE_ID + ".jei.alias.rpm.transmission", "Transmission");
@@ -67,7 +66,7 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                                 "tree_tap",
                                 "crucible"
 
-                ).forEach(s -> add(MODULE_ID + ".jei." + s, StringUtil.formatToDisplay(s) + " Recipes"));
+                ).forEach(s -> add(MODULE_ID + ".jei." + s, x.display(s) + " Recipes"));
 
                 add(MODULE_ID + ".jei.cheese", "Cheese Processing Info");
 

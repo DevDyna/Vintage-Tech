@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "vintagetech:block/stripped_cork_oak_log",
+      "x": 270,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "vintagetech:block/stripped_cork_oak_log"
+    },
+    "axis=z": {
+      "model": "vintagetech:block/stripped_cork_oak_log",
+      "x": 90
+    }
+  }
+}

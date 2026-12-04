@@ -14,6 +14,7 @@ public class GameEvents {
         bus.register(CreativeTabs.class);
         NeoForge.EVENT_BUS.register(RecipeSender.class);
         NeoForge.EVENT_BUS.register(ItemToolTipped.class);
+        NeoForge.EVENT_BUS.register(CorkOakEvent.class);
         bus.addListener(FlowerPotRegistry::register);
         bus.addListener(BlockEntityTypeModifiers::register);
 

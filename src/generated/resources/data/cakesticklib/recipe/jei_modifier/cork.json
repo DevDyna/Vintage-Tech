@@ -1,0 +1,11 @@
+{
+  "type": "cakesticklib:jei_modifier",
+  "output": {
+    "chance": 0.75,
+    "item": {
+      "count": 2,
+      "id": "vintagetech:cork"
+    }
+  },
+  "target": "neoforge:strippable/stripped_cork_oak_log"
+}

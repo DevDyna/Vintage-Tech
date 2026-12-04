@@ -45,6 +45,10 @@
     "vintagetech:olive_beam",
     "vintagetech:stripped_olive_beam",
     "vintagetech:olive_wood_beam",
-    "vintagetech:stripped_olive_wood_beam"
+    "vintagetech:stripped_olive_wood_beam",
+    "vintagetech:cork_oak_beam",
+    "vintagetech:stripped_cork_oak_beam",
+    "vintagetech:cork_oak_wood_beam",
+    "vintagetech:stripped_cork_oak_wood_beam"
   ]
 }

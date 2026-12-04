@@ -3,7 +3,7 @@ package com.synergy.vintagetech.init.builder.dynamo;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.devdyna.cakesticklib.api.aspect.logic.EnergyProvider;
+import com.devdyna.cakesticklib.api.attachments.blockentity.*;
 import com.devdyna.cakesticklib.setup.registry.LibHandlers;
 import com.synergy.vintagetech.api.factories.handlers.TransmissionHandler;
 import com.synergy.vintagetech.init.types.zBlockEntities;

@@ -3,10 +3,13 @@ package com.synergy.vintagetech.datagen.server;
 import static com.synergy.vintagetech.Main.MODULE_ID;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 import com.devdyna.cakesticklib.api.datagen.WorldgenUtils;
+import com.devdyna.cakesticklib.api.utils.x;
+import com.mojang.datafixers.util.Pair;
 import com.synergy.vintagetech.api.datagen.builders.OliveTrunkPlacer;
 import com.synergy.vintagetech.api.datagen.builders.deposits.DepositConfiguration;
 import com.synergy.vintagetech.api.factories.plants.NaturalCrop;
@@ -24,6 +27,7 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.data.worldgen.Pools;
 import net.minecraft.data.worldgen.features.FeatureUtils;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.data.worldgen.placement.VegetationPlacements;
@@ -34,6 +38,7 @@ import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.GenerationStep.Decoration;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
@@ -46,6 +51,7 @@ import net.minecraft.world.level.levelgen.feature.foliageplacers.BlobFoliagePlac
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
+import net.minecraft.world.level.levelgen.heightproviders.ConstantHeight;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.minecraft.world.level.levelgen.placement.CountPlacement;
@@ -54,6 +60,14 @@ import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.RandomOffsetPlacement;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureSet;
+import net.minecraft.world.level.levelgen.structure.TerrainAdjustment;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
+import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
+import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
+import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -63,11 +77,16 @@ public class DataWorldgen extends DatapackBuiltinEntriesProvider {
         private static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
                         .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, DataWorldgen::biomeModifiers)
                         .add(Registries.CONFIGURED_FEATURE, DataWorldgen::configuredFeatures)
-                        .add(Registries.PLACED_FEATURE, DataWorldgen::placedFeatures);
+                        .add(Registries.PLACED_FEATURE, DataWorldgen::placedFeatures)
+                        .add(Registries.STRUCTURE, DataWorldgen::structures)
+                        .add(Registries.STRUCTURE_SET, DataWorldgen::structureSets)
+                        .add(Registries.TEMPLATE_POOL, DataWorldgen::templatePool);
 
         public DataWorldgen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
                 super(output, registries, BUILDER, Set.of(MODULE_ID));
         }
+
+        // boostraps
 
         protected static void biomeModifiers(BootstrapContext<BiomeModifier> c) {
 
@@ -98,6 +117,11 @@ public class DataWorldgen extends DatapackBuiltinEntriesProvider {
                 WorldgenUtils.registerBiomeModifer(c, zWorldGenFeatures.BiomeModifiers.IRONWOOD,
                                 biome.getOrThrow(zTags.Biomes.IRONWOOD_TREE_SPAWN),
                                 HolderSet.direct(placed.getOrThrow(PlacedFeatures.IRONWOOD)),
+                                GenerationStep.Decoration.VEGETAL_DECORATION);
+
+                WorldgenUtils.registerBiomeModifer(c, zWorldGenFeatures.BiomeModifiers.CORK_OAK,
+                                biome.getOrThrow(zTags.Biomes.CORK_OAK_TREE_SPAWN),
+                                HolderSet.direct(placed.getOrThrow(PlacedFeatures.CORK_OAK)),
                                 GenerationStep.Decoration.VEGETAL_DECORATION);
 
                 WorldgenUtils.registerBiomeModifer(c, zWorldGenFeatures.BiomeModifiers.OLIVE_COMMON,
@@ -198,25 +222,33 @@ public class DataWorldgen extends DatapackBuiltinEntriesProvider {
                                 2,
                                 zBlocks.SOYBEANS.get().defaultBlockState().setValue(SoyBeans.AGE, 5)
                                                 .setValue(NaturalCrop.NATURAL, true),
-                                1
-
-                );
+                                1);
 
                 c.register(zWorldGenFeatures.ConfiguredFeatures.IRONWOOD,
                                 new ConfiguredFeature<>(Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                                                BlockStateProvider.simple(zTrees.IRONWOOD.log().get()),
+                                                BlockStateProvider.simple(zTrees.IRONWOOD.getLog().get()),
                                                 new StraightTrunkPlacer(5, 8, 0),
-                                                BlockStateProvider.simple(zTrees.IRONWOOD.leaves().get()),
+                                                BlockStateProvider.simple(zTrees.IRONWOOD.getLeaves().get()),
                                                 new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
+                                                new TwoLayersFeatureSize(1, 0, 1))
+                                                .ignoreVines()
+                                                .build()));
+
+                c.register(zWorldGenFeatures.ConfiguredFeatures.CORK_OAK,
+                                new ConfiguredFeature<>(Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                                                BlockStateProvider.simple(zTrees.CORK_OAK.getLog().get()),
+                                                new StraightTrunkPlacer(5, 8, 0),
+                                                BlockStateProvider.simple(zTrees.CORK_OAK.getLeaves().get()),
+                                                new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 2),
                                                 new TwoLayersFeatureSize(1, 0, 1))
                                                 .ignoreVines()
                                                 .build()));
 
                 c.register(zWorldGenFeatures.ConfiguredFeatures.OLIVE,
                                 new ConfiguredFeature<>(Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                                                BlockStateProvider.simple(zTrees.OLIVE.log().get()),
+                                                BlockStateProvider.simple(zTrees.OLIVE.getLog().get()),
                                                 new OliveTrunkPlacer(3, 2, 2),
-                                                BlockStateProvider.simple(zTrees.OLIVE.leaves().get()),
+                                                BlockStateProvider.simple(zTrees.OLIVE.getLeaves().get()),
                                                 new AcaciaFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0)),
                                                 new TwoLayersFeatureSize(1, 0, 2))
                                                 .ignoreVines()
@@ -258,19 +290,25 @@ public class DataWorldgen extends DatapackBuiltinEntriesProvider {
                                 new PlacedFeature(config.getOrThrow(zWorldGenFeatures.ConfiguredFeatures.IRONWOOD),
                                                 VegetationPlacements.treePlacement(
                                                                 RarityFilter.onAverageOnceEvery(30),
-                                                                zTrees.IRONWOOD.sapling().get())));
+                                                                zTrees.IRONWOOD.getSapling().get())));
+
+                c.register(zWorldGenFeatures.PlacedFeatures.CORK_OAK,
+                                new PlacedFeature(config.getOrThrow(zWorldGenFeatures.ConfiguredFeatures.CORK_OAK),
+                                                VegetationPlacements.treePlacement(
+                                                                RarityFilter.onAverageOnceEvery(10),
+                                                                zTrees.CORK_OAK.getSapling().get())));
 
                 c.register(zWorldGenFeatures.PlacedFeatures.OLIVE_COMMON,
                                 new PlacedFeature(config.getOrThrow(zWorldGenFeatures.ConfiguredFeatures.OLIVE),
                                                 VegetationPlacements.treePlacement(
                                                                 PlacementUtils.countExtra(0, 0.1F, 1),
-                                                                zTrees.OLIVE.sapling().get())));
+                                                                zTrees.OLIVE.getSapling().get())));
 
                 c.register(zWorldGenFeatures.PlacedFeatures.OLIVE_RARE,
                                 new PlacedFeature(config.getOrThrow(zWorldGenFeatures.ConfiguredFeatures.OLIVE),
                                                 VegetationPlacements.treePlacement(
                                                                 RarityFilter.onAverageOnceEvery(60),
-                                                                zTrees.OLIVE.sapling().get())));
+                                                                zTrees.OLIVE.getSapling().get())));
 
                 c.register(zWorldGenFeatures.PlacedFeatures.SALT_DEPOSIT,
                                 new PlacedFeature(config.getOrThrow(zWorldGenFeatures.ConfiguredFeatures.SALT_DEPOSIT),
@@ -289,7 +327,93 @@ public class DataWorldgen extends DatapackBuiltinEntriesProvider {
 
         }
 
-       
+        protected static void structures(BootstrapContext<Structure> c) {
+                var biomes = c.lookup(Registries.BIOME);
+                var pools = c.lookup(Registries.TEMPLATE_POOL);
+
+                c.register(zWorldGenFeatures.Structures.BAMBOO_ARCH,
+                                new JigsawStructure(
+                                                new Structure.StructureSettings(
+                                                                biomes.getOrThrow(zTags.Biomes.BAMBOO_ARCH_SPAWN),
+                                                                Map.of(), Decoration.TOP_LAYER_MODIFICATION,
+                                                                TerrainAdjustment.NONE),
+                                                pools.getOrThrow(zWorldGenFeatures.TemplatePools.BAMBOO_ARCH), 1,
+                                                ConstantHeight.of(VerticalAnchor.absolute(0)), false,
+                                                Heightmap.Types.WORLD_SURFACE_WG));
+
+                c.register(zWorldGenFeatures.Structures.BURIED_POT,
+                                new JigsawStructure(
+                                                new Structure.StructureSettings(
+                                                                biomes.getOrThrow(zTags.Biomes.BURIED_POT_SPAWN),
+                                                                Map.of(), Decoration.TOP_LAYER_MODIFICATION,
+                                                                TerrainAdjustment.NONE),
+                                                pools.getOrThrow(zWorldGenFeatures.TemplatePools.BURIED_POT_TOP), 6,
+                                                ConstantHeight.of(VerticalAnchor.absolute(0)), true,
+                                                Heightmap.Types.OCEAN_FLOOR_WG));
+        }
+
+        protected static void structureSets(BootstrapContext<StructureSet> c) {
+                var structures = c.lookup(Registries.STRUCTURE);
+
+                c.register(zWorldGenFeatures.StructureSets.BAMBOO_ARCH, new StructureSet(
+                                structures.getOrThrow(zWorldGenFeatures.Structures.BAMBOO_ARCH),
+                                new RandomSpreadStructurePlacement(20, 8, RandomSpreadType.LINEAR, 372454)));
+
+                c.register(zWorldGenFeatures.StructureSets.BURIED_POT, new StructureSet(
+                                structures.getOrThrow(zWorldGenFeatures.Structures.BURIED_POT),
+                                new RandomSpreadStructurePlacement(3, 2, RandomSpreadType.TRIANGULAR, 424174)));
+
+        }
+
+        protected static void templatePool(BootstrapContext<StructureTemplatePool> c) {
+                var pools = c.lookup(Registries.TEMPLATE_POOL);
+                var processors = c.lookup(Registries.PROCESSOR_LIST);
+                // TODO : MOVE TO API due vanilla is private
+                var empty = x.key(Registries.PROCESSOR_LIST, x.mcLoc("empty"));
+
+                c.register(zWorldGenFeatures.TemplatePools.BAMBOO_ARCH, new StructureTemplatePool(
+                                pools.getOrThrow(Pools.EMPTY), List.of(
+                                                Pair.of(StructurePoolElement
+                                                                .single(MODULE_ID + ":bamboo_arch/cake",
+                                                                                processors.getOrThrow(empty))
+                                                                .apply(StructureTemplatePool.Projection.RIGID), 1),
+                                                Pair.of(StructurePoolElement
+                                                                .single(MODULE_ID + ":bamboo_arch/bell",
+                                                                                processors.getOrThrow(empty))
+                                                                .apply(StructureTemplatePool.Projection.RIGID), 1),
+                                                Pair.of(StructurePoolElement
+                                                                .single(MODULE_ID + ":bamboo_arch/lantern",
+                                                                                processors.getOrThrow(empty))
+                                                                .apply(StructureTemplatePool.Projection.RIGID), 2),
+                                                Pair.of(StructurePoolElement
+                                                                .single(MODULE_ID + ":bamboo_arch/drying_rack",
+                                                                                processors.getOrThrow(empty))
+                                                                .apply(StructureTemplatePool.Projection.RIGID), 2),
+                                                Pair.of(StructurePoolElement
+                                                                .single(MODULE_ID + ":bamboo_arch/crushing_tub",
+                                                                                processors.getOrThrow(empty))
+                                                                .apply(StructureTemplatePool.Projection.RIGID), 2))));
+
+                c.register(zWorldGenFeatures.TemplatePools.BURIED_POT_MIDDLE, new StructureTemplatePool(
+                                pools.getOrThrow(Pools.EMPTY), List.of(
+                                                Pair.of(StructurePoolElement
+                                                                .single(MODULE_ID + ":buried_pot/middle",
+                                                                                processors.getOrThrow(empty))
+                                                                .apply(StructureTemplatePool.Projection.RIGID), 3),
+                                                Pair.of(StructurePoolElement
+                                                                .single(MODULE_ID + ":buried_pot/treasure",
+                                                                                processors.getOrThrow(empty))
+                                                                .apply(StructureTemplatePool.Projection.RIGID), 1))));
+
+                c.register(zWorldGenFeatures.TemplatePools.BURIED_POT_TOP, new StructureTemplatePool(
+                                pools.getOrThrow(Pools.EMPTY), List.of(
+                                                Pair.of(StructurePoolElement
+                                                                .single(MODULE_ID + ":buried_pot/top",
+                                                                                processors.getOrThrow(empty))
+                                                                .apply(StructureTemplatePool.Projection.RIGID), 1))));
+        }
+
+        // ..............................................................................//
 
         public static void registerPatchConfig(BootstrapContext<ConfiguredFeature<?, ?>> c,
                         ResourceKey<ConfiguredFeature<?, ?>> k, Object... states) {

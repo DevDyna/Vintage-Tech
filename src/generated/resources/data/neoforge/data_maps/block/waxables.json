@@ -1,0 +1,12 @@
+{
+  "values": {
+    "vintagetech:stripped_cork_oak_log": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:always"
+        }
+      ],
+      "waxed": "vintagetech:waxed_stripped_cork_oak_log"
+    }
+  }
+}

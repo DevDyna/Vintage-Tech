@@ -1,0 +1,43 @@
+{
+  "type": "vintagetech:crucible",
+  "input_fluid": {
+    "amount": 250,
+    "ingredient": "#c:water"
+  },
+  "input_items": [
+    {
+      "count": 8,
+      "ingredient": "vintagetech:cork"
+    },
+    {
+      "count": 2,
+      "ingredient": "vintagetech:glue"
+    }
+  ],
+  "output_fluid": {
+    "amount": 150,
+    "id": "cakesticklib:latex"
+  },
+  "output_items": [
+    {
+      "chance": 1.0,
+      "item": {
+        "count": 2,
+        "id": "vintagetech:treated_cork"
+      }
+    },
+    {
+      "chance": 0.75,
+      "item": {
+        "id": "vintagetech:treated_cork"
+      }
+    },
+    {
+      "chance": 0.15,
+      "item": {
+        "id": "vintagetech:cork"
+      }
+    }
+  ],
+  "ticks": 80
+}
