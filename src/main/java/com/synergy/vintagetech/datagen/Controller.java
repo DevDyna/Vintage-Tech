@@ -47,7 +47,8 @@ public class Controller {
 
         e.addProvider(new LootTableProvider(output, Set.of(),
                 List.of(
-                        new LootTableProvider.SubProviderEntry(DataLootBlock::new, LootContextParamSets.BLOCK)),
+                        new LootTableProvider.SubProviderEntry(DataLootBlock::new, LootContextParamSets.BLOCK),
+                        new LootTableProvider.SubProviderEntry(DataLootChest::new, LootContextParamSets.CHEST)),
                 provider));
 
         e.createProvider(DataRecipe.RecipeRunner::new);

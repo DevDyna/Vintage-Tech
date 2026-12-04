@@ -209,6 +209,12 @@ public class zTags {
                 public static final TagKey<Biome> SALT_DEPOSIT_SPAWN = RegistryUtils.tagBiome(MODULE_ID,
                                 "worldgen/salt_deposit");
 
+                public static final TagKey<Biome> BAMBOO_ARCH_SPAWN = RegistryUtils.tagBiome(MODULE_ID,
+                                "worldgen/bamboo_arch");
+
+                public static final TagKey<Biome> BURIED_POT_SPAWN = RegistryUtils.tagBiome(MODULE_ID,
+                                "worldgen/buried_pot");
+
         }
 
         public class Entities {

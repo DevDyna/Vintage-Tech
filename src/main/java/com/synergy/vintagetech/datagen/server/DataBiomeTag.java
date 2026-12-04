@@ -40,6 +40,14 @@ public class DataBiomeTag extends BiomeTagsProvider {
                 tag(zTags.Biomes.OLIVE_TREE_RARE_SPAWN)
                                 .addTag(Tags.Biomes.IS_SAVANNA);
 
+                tag(zTags.Biomes.BAMBOO_ARCH_SPAWN)
+                                .add(Biomes.BAMBOO_JUNGLE)
+                                .addTag(Tags.Biomes.IS_JUNGLE);
+
+                tag(zTags.Biomes.BURIED_POT_SPAWN)
+                                .addTag(Tags.Biomes.IS_FOREST)
+                                .addTag(Tags.Biomes.IS_JUNGLE);
+
                 tag(zTags.Biomes.ALOE_SPAWN)
                                 .addTag(Tags.Biomes.IS_DESERT);
 
