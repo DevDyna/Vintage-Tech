@@ -220,7 +220,7 @@ public class DataWorldgen extends DatapackBuiltinEntriesProvider {
                                                 BlockStateProvider.simple(zTrees.CORK_OAK.getLog().get()),
                                                 new StraightTrunkPlacer(5, 8, 0),
                                                 BlockStateProvider.simple(zTrees.CORK_OAK.getLeaves().get()),
-                                                new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
+                                                new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 2),
                                                 new TwoLayersFeatureSize(1, 0, 1))
                                                 .ignoreVines()
                                                 .build()));
@@ -276,7 +276,7 @@ public class DataWorldgen extends DatapackBuiltinEntriesProvider {
                 c.register(zWorldGenFeatures.PlacedFeatures.CORK_OAK,
                                 new PlacedFeature(config.getOrThrow(zWorldGenFeatures.ConfiguredFeatures.CORK_OAK),
                                                 VegetationPlacements.treePlacement(
-                                                                RarityFilter.onAverageOnceEvery(90),
+                                                                RarityFilter.onAverageOnceEvery(10),
                                                                 zTrees.CORK_OAK.getSapling().get())));
 
                 c.register(zWorldGenFeatures.PlacedFeatures.OLIVE_COMMON,

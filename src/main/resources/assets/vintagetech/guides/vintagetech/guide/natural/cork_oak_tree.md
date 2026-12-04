@@ -31,41 +31,6 @@ If used on a stripped cork oak log some <ItemLink id="minecraft:honeycomb"/> or 
   <Block x="0" y="5" z="0" id="vintagetech:cork_oak_log"/>
   <Block x="0" y="6" z="0" id="vintagetech:cork_oak_log"/>
 
-  <Block x="0" y="4" z="1" id="vintagetech:cork_oak_leaves"/>
-  <Block x="0" y="4" z="2" id="vintagetech:cork_oak_leaves"/>
-  <Block x="1" y="4" z="0" id="vintagetech:cork_oak_leaves"/>
-  <Block x="1" y="4" z="1" id="vintagetech:cork_oak_leaves"/>
-  <Block x="1" y="4" z="2" id="vintagetech:cork_oak_leaves"/>
-  <Block x="2" y="4" z="0" id="vintagetech:cork_oak_leaves"/>
-  <Block x="2" y="4" z="1" id="vintagetech:cork_oak_leaves"/>
-  <Block x="2" y="4" z="2" id="vintagetech:cork_oak_leaves"/>
-
-  <Block x="0" y="4" z="1" id="vintagetech:cork_oak_leaves"/>
-  <Block x="0" y="4" z="2" id="vintagetech:cork_oak_leaves"/>
-  <Block x="-1" y="4" z="0" id="vintagetech:cork_oak_leaves"/>
-  <Block x="-1" y="4" z="1" id="vintagetech:cork_oak_leaves"/>
-  <Block x="-1" y="4" z="2" id="vintagetech:cork_oak_leaves"/>
-  <Block x="-2" y="4" z="0" id="vintagetech:cork_oak_leaves"/>
-  <Block x="-2" y="4" z="1" id="vintagetech:cork_oak_leaves"/>
-
-  <Block x="0" y="4" z="-1" id="vintagetech:cork_oak_leaves"/>
-  <Block x="0" y="4" z="-2" id="vintagetech:cork_oak_leaves"/>
-  <Block x="1" y="4" z="0" id="vintagetech:cork_oak_leaves"/>
-  <Block x="1" y="4" z="-1" id="vintagetech:cork_oak_leaves"/>
-  <Block x="1" y="4" z="-2" id="vintagetech:cork_oak_leaves"/>
-  <Block x="2" y="4" z="0" id="vintagetech:cork_oak_leaves"/>
-  <Block x="2" y="4" z="-1" id="vintagetech:cork_oak_leaves"/>
-  <Block x="2" y="4" z="-2" id="vintagetech:cork_oak_leaves"/>
-
-  <Block x="0" y="4" z="-1" id="vintagetech:cork_oak_leaves"/>
-  <Block x="0" y="4" z="-2" id="vintagetech:cork_oak_leaves"/>
-  <Block x="-1" y="4" z="0" id="vintagetech:cork_oak_leaves"/>
-  <Block x="-1" y="4" z="-1" id="vintagetech:cork_oak_leaves"/>
-  <Block x="-1" y="4" z="-2" id="vintagetech:cork_oak_leaves"/>
-  <Block x="-2" y="4" z="0" id="vintagetech:cork_oak_leaves"/>
-  <Block x="-2" y="4" z="-1" id="vintagetech:cork_oak_leaves"/>
-  <Block x="-2" y="4" z="-2" id="vintagetech:cork_oak_leaves"/>
-
   <Block x="0" y="5" z="1" id="vintagetech:cork_oak_leaves"/>
   <Block x="0" y="5" z="2" id="vintagetech:cork_oak_leaves"/>
   <Block x="1" y="5" z="0" id="vintagetech:cork_oak_leaves"/>
