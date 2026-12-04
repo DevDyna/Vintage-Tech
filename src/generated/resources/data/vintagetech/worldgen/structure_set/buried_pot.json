@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 424174,
+    "separation": 2,
+    "spacing": 3,
+    "spread_type": "triangular"
+  },
+  "structures": [
+    {
+      "structure": "vintagetech:buried_pot",
+      "weight": 1
+    }
+  ]
+}
